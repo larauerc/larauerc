@@ -51,7 +51,7 @@ cats: [
     id: "casamentos",
     title: "Casamentos",
     desc: "",
-    cover: "Assets/Casamentos/Casamento_02.jpg",
+    cover: "Casamentos/Casamento_02.jpg",
     files: seq("Casamentos", "Casamento", Array.from({ length: 20 }, (_, i) => i + 1))
   }
 
