@@ -1,76 +1,396 @@
 <!DOCTYPE html>
 <html lang="pt-PT">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Photography Portfolio</title>
-	<link rel="stylesheet" href="Css/style.css">
-</head>
-<body>
-    <nav class="navbar">
-        <div class="logo">
-            <a href="index.html">
-                <img src="Assets/larauerc.png" alt="Logo">
-            </a>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+    <title>Lara · Fotografia de música, retratos e eventos</title>
+
+    <meta name="description" content="Portfólio de Lara: fotografia e vídeo de música, retratos e eventos. Do estúdio às tuas memórias.">
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Lara · Fotografia">
+    <meta property="og:description" content="Música, retratos e eventos. Vamos criar memórias?">
+    <meta property="og:locale" content="pt_PT">
+    <meta property="og:image" content="https://larauerc.com/Assets/Profile_01.jpeg">
+
+    <link rel="icon" href="https://larauerc.com/Assets/larauerc.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,800;1,500&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+  </head>
+
+  <body>
+    <header id="top">
+      <div class="wrap">
+        <nav aria-label="Principal">
+          <a class="logo" href="#inicio" aria-label="Lara, início">
+            <img src="Assets/larauerc1-01.png" alt="Lara">
+          </a>
+
+          <button class="burger" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+
+          <ul class="links" id="menu">
+            <li><a href="#inicio">Início</a></li>
+            <li><a href="#sobre">Sobre mim</a></li>
+            <li><a href="#portfolio">Portfólio</a></li>
+            <li><a href="#videos">Vídeos</a></li>
+            <li>
+              <a class="btn primary" href="#contacto" style="padding:.55rem 1.3rem">
+                Contacto
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+
+<!-- HERO -->
+	<section class="hero" id="inicio">
+	  <div class="wrap">
+		<div class="portrait rv">
+		  <div class="ph has-img">
+			<img src="Assets/Profile.jpg" alt="Retrato da Lara" width="800" height="1000" fetchpriority="high">
+		  </div>
+		</div>
+
+		<div class="rv" id="sobre">
+		  <div class="about-content">
+			<h2 style="margin:.8rem 0 1.5rem">
+			  Olá! Sou a Lara.
+			</h2>
+
+			<p>
+			  Fotografo música, retratos, eventos e cerimónias especiais. Gosto de deixar os momentos acontecer, de captar as pessoas como são, sem forçar nada.
+			</p>
+
+			<p>
+			  A ideia é criar fotografias que permitem reviver essas memórias.
+			</p>
+		<div class="cta">
+			<a class="btn primary" href="#contacto">Vamos conversar? →</a>
+			<a class="btn ghost" href="#portfolio">Explorar portfólio</a>
+		  </div>
+		  </div>
+		</div>
+	  </div>
+	</section>
+
+
+      <!-- PORTFOLIO -->
+      <section id="portfolio" style="padding-top:2rem">
+        <div class="wrap">
+          <div class="head rv">
+            <div>
+              <p class="eyebrow">Portfólio</p>
+            </div>
+          </div>
+
+          <div class="cats" id="cats"></div>
+
+          <div class="gallery" id="gallery" hidden aria-live="polite">
+            <div class="gbar" role="tablist" aria-label="Categorias" id="tabs"></div>
+
+            <p class="gdesc" id="gdesc"></p>
+
+            <div class="masonry" id="masonry"></div>
+          </div>
         </div>
-        <ul class="nav-menu">
-            <li><a href="index.html" class="active">Home</a></li>
-            <li><a href="about.html">About</a></li>
-            <li><a href="photos.html">Photos</a></li>
-			<li><a href="videos.html">Videos</a></li>
-            <li><a href="contact.html">Contact</a></li>
-        </ul>
-        <div class="hamburger">
-            <span></span>
-            <span></span>
-            <span></span>
+      </section>
+
+
+      <!-- VIDEOS -->
+      <section id="videos">
+        <div class="wrap">
+          <div class="head rv">
+            <div>
+              <p class="eyebrow">Vídeos</p>
+            </div>
+          </div>
+
+          <div class="vids rv">
+            <video controls preload="metadata" playsinline src="https://larauerc.com/Assets/Videos/Video_01.mp4">
+              O teu navegador não suporta vídeo.
+            </video>
+
+            <video controls preload="metadata" playsinline src="https://larauerc.com/Assets/Videos/Video_02.mp4">
+              O teu navegador não suporta vídeo.
+            </video>
+
+            <video controls preload="metadata" playsinline src="https://larauerc.com/Assets/Videos/Video_03.mp4">
+              O teu navegador não suporta vídeo.
+            </video>
+            <video controls preload="metadata" playsinline src="Assets/Videos/Video_04.webm">
+              O teu navegador não suporta vídeo.
+            </video>
+          </div>
         </div>
-    </nav>
+      </section>
 
-    <!-- Hero Section - Imagem Única -->
-    <section class="hero">
-        <div class="slideshow-container">
-            <!-- Imagem Principal -->
-            <div class="slide active">
-                <img src="Assets/Profile_01.jpeg" alt="Hero Image">
-            </div>
+      <!-- CONTACTO -->
+      <section id="contacto">
+        <div class="wrap formgrid">
+          <aside class="rv">
+            <p class="eyebrow">Contacto & reservas</p>
 
-            <!-- SLIDESHOW DESATIVADO - Comentado para uso futuro -->
-            <!-- 
-            <div class="slide fade">
-                <img src="Assets/Imagens/02.png" alt="Slide 2">
-            </div>
-            <div class="slide fade">
-                <img src="Assets/Imagens/03.jpg" alt="Slide 3">
-            </div>
-            <div class="slide fade">
-                <img src="Assets/Imagens/04.jpg" alt="Slide 4">
-            </div>
+            <h2 style="margin:.8rem 0 1.2rem">
+              Conta-me a tua ideia.
+            </h2>
 
-            <!-- Indicador com Setas -->
-            <!--
-            <div class="slide-indicator">
-                <a class="arrow-prev" onclick="changeSlide(-1)">
-                    <img src="Assets/Imagens/Seta-02.png" alt="Anterior">
-                </a>
-                <span id="current-slide">1</span> / <span id="total-slides">4</span>
-                <a class="arrow-next" onclick="changeSlide(1)">
-                    <img src="Assets/Imagens/Seta-03.png" alt="Próximo">
-                </a>
-            </div>
+            <p>
+              Quanto mais detalhes partilhares, melhor posso preparar a proposta.
+              Não te preocupes se ainda não tens tudo definido: os campos com
+              <span style="color:var(--blue);font-weight:600">*</span>
+              são os únicos obrigatórios.
+            </p>
+          </aside>
 
-            <!-- Dots (Pontos de navegação) -->
-            <!--
-            <div class="dots">
-                <span class="dot" onclick="goToSlide(0)"></span>
-                <span class="dot" onclick="goToSlide(1)"></span>
-                <span class="dot" onclick="goToSlide(2)"></span>
-                <span class="dot" onclick="goToSlide(3)"></span>
+          <div>
+            <form id="form" novalidate class="rv">
+				
+              <!-- 1. SOBRE TI -->
+              <fieldset>
+                <legend>1. Sobre ti</legend>
+
+                <div class="f">
+                  <label for="nome">Nome completo <span class="req">*</span></label>
+                  <input id="nome" name="nome" autocomplete="name" placeholder="O teu nome" required>
+                  <span class="err"></span>
+                </div>
+
+                <div class="f">
+                  <label for="email">Email <span class="req">*</span></label>
+                  <input id="email" name="email" type="email" autocomplete="email" placeholder="nome@exemplo.pt" required>
+                  <span class="err"></span>
+                </div>
+
+                <div class="f">
+                  <label for="tel">Telefone <small>(opcional)</small></label>
+                  <input id="tel" name="telefone" type="tel" autocomplete="tel" placeholder="+351 912 345 678">
+                </div>
+
+                <div class="f">
+                  <span class="lab" id="pc">Como preferes ser contactado/a?</span>
+
+                  <div class="radios" role="radiogroup" aria-labelledby="pc">
+                    <label>
+                      <input type="radio" name="contacto" value="Email" checked>
+                      Email
+                    </label>
+
+                    <label>
+                      <input type="radio" name="contacto" value="Telefone">
+                      Telefone
+                    </label>
+
+                  </div>
+                </div>
+              </fieldset>
+
+              <!-- 2. A SESSÃO -->
+              <fieldset>
+                <legend>2. A sessão</legend>
+
+                <div class="f full">
+                  <label for="tipo">Tipo de trabalho <span class="req">*</span></label>
+
+                  <select id="tipo" name="tipo" required>
+                    <option value="">Escolhe uma opção…</option>
+                    <option>Música / concerto</option>
+                    <option>Retrato</option>
+                    <option>Evento</option>
+                    <option>Vídeo</option>
+                    <option>Outro</option>
+                  </select>
+
+                  <span class="err"></span>
+                </div>
+
+                <div class="f">
+                  <label for="data">Data <small>(se aplicável)</small></label>
+                  <input id="data" name="data" type="date">
+                </div>
+
+                <div class="f">
+                  <label for="local">Local / cidade</label>
+                  <input id="local" name="local" placeholder="Ex.: Porto">
+                </div>
+
+                <div class="f">
+                  <label for="dur">Duração estimada</label>
+
+                  <select id="dur" name="duracao">
+                    <option value="">Ainda não sei</option>
+                    <option>1 hora</option>
+                    <option>2 horas</option>
+                    <option>Meio dia</option>
+                    <option>Dia inteiro</option>
+                  </select>
+                </div>
+
+                <div class="f">
+                  <label for="pess">Nº de pessoas / animais</label>
+                  <input id="pess" name="participantes" placeholder="Ex.: 2 pessoas e 1 cão">
+                </div>
+              </fieldset>
+
+              <!-- 3. A TUA IDEIA -->
+              <fieldset>
+                <legend>3. A tua ideia</legend>
+
+                <div class="f full">
+                  <label for="desc">Descreve o que tens em mente <span class="req">*</span></label>
+
+                  <textarea id="desc" name="descricao" placeholder="Conta-me o que imaginas, o ambiente, o que é importante para ti…" required></textarea>
+
+                  <span class="err"></span>
+                </div>
+
+                <div class="f">
+                  <label for="ocas">Qual é a ocasião?</label>
+                  <input id="ocas" name="ocasiao" placeholder="Aniversário, Casamento…">
+                </div>
+
+                <div class="f">
+                  <label for="est">Estilo pretendido</label>
+                  <input id="est" name="estilo" placeholder="Natural, editorial, clássico…">
+                </div>
+
+                <div class="f full">
+                  <label for="ref">Referências ou inspiração</label>
+                  <input id="ref" name="referencias" placeholder="Links (Pinterest, Instagram…)">
+                </div>
+
+                <div class="f">
+                  <label for="orc">Orçamento estimado <small>(opcional)</small></label>
+
+                  <select id="orc" name="orcamento">
+                    <option value="">Prefiro falar depois</option>
+                    <option>Até 150 €</option>
+                    <option>150 € – 300 €</option>
+                    <option>300 € – 600 €</option>
+                    <option>Mais de 600 €</option>
+                  </select>
+                </div>
+
+                <div class="f">
+                  <label for="como">Como ouviste falar de mim?</label>
+
+                  <select id="como" name="origem">
+                    <option value="">Escolhe…</option>
+                    <option>Instagram</option>
+                    <option>Recomendação</option>
+                    <option>Pesquisa online</option>
+                    <option>Evento</option>
+                    <option>Outro</option>
+                  </select>
+                </div>
+              </fieldset>
+
+              <!-- 4. MAIS ALGUMA COISA -->
+              <fieldset>
+                <legend>4. Mais alguma coisa?</legend>
+
+                <div class="f full">
+                  <label for="extra">
+                    Algo mais que deva saber? <small>(opcional)</small>
+                  </label>
+
+                  <textarea id="extra" name="extra" style="min-height:90px"></textarea>
+                </div>
+
+                <div class="f full check">
+                  <input type="checkbox" id="rgpd" name="rgpd" required>
+
+                  <div>
+                    <label for="rgpd" style="font-weight:400">
+                      Aceito que os meus dados sejam usados apenas para responder
+                      a este pedido, de acordo com a política de privacidade (RGPD).
+                      <span class="req">*</span>
+                    </label>
+
+                    <span class="err"></span>
+                  </div>
+                </div>
+              </fieldset>
+
+              <div>
+                <button class="btn primary" type="submit">Enviar pedido</button>
+              </div>
+            </form>
+
+            <div class="ok" id="ok" role="status" tabindex="-1">
+              <h3>Obrigada!</h3>
+              <p id="okmsg"></p>
             </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="wrap">
+        <h2>
+          Tens uma história para contar?
+          <span>Vamos fotografá-la.</span>
+        </h2>
+
+        <div class="fcols">
+          <div>
+            <h4>Lara Fotografia</h4>
+            <a href="#contacto">Pedir orçamento</a>
+
+            <!-- ADICIONAR:
+            <a href="https://instagram.com/...">Instagram</a>
+            e
+            <a href="mailto:...">email</a>
             -->
-        </div>
-    </section>
+          </div>
 
-    <script src="js/script.js"></script>
-</body>
+          <div>
+            <h4>Navegar</h4>
+            <a href="#inicio">Início</a>
+            <a href="#sobre">Sobre mim</a>
+            <a href="#portfolio">Portfólio</a>
+            <a href="#videos">Vídeos</a>
+            <a href="#contacto">Contacto</a>
+          </div>
+
+          <div>
+            <a class="btn yellow" href="#contacto">
+              Vamos criar memórias →
+            </a>
+          </div>
+        </div>
+
+        <div class="copy">
+          © <span id="yr">2026</span> Lara · Todos os direitos reservados.
+        </div>
+      </div>
+    </footer>
+
+    <!-- LIGHTBOX -->
+    <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Visualizador de fotografias">
+      <button class="x" aria-label="Fechar">✕</button>
+      <button class="p" aria-label="Anterior">←</button>
+      <button class="n" aria-label="Seguinte">→</button>
+
+      <img alt="" id="lbimg">
+
+      <div class="cap" id="lbcap"></div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
 </html>
