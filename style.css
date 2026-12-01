@@ -338,7 +338,12 @@ header.scrolled {
 .links a.on {
   color: var(--nav-text-hover);
 }
-
+/* Hover do botão Contacto na navbar */
+.links a.btn.primary:hover {
+  background: #002FA7;
+  color: #ffffff;
+  border-color: #002FA7;
+}
 .burger {
   color: var(--nav-text);
 }
