@@ -1,4 +1,3 @@
-
 /* Lara · Fotografia · comportamento do site */
 
 /* ===== CONFIG: edita aqui textos, categorias e fotos ===== */
@@ -6,9 +5,15 @@
 
 /*const ASSETS = "https://larauerc.com/Assets/";*/
 
-
 const ASSETS = "Assets/";
 
+/* Nº máximo de fotografias a procurar em cada categoria.
+   Podes pôr um número MAIOR do que as fotos que tens: as que não
+   existirem são escondidas automaticamente.
+   Os ficheiros têm de se chamar Music_01.jpg, Music_02.jpg, ... (dois dígitos, .jpg). */
+const MAX_FOTOS = 60;
+
+const nums = n => Array.from({ length: n }, (_, i) => i + 1);
 
 const seq = (dir, pre, ns) =>
   ns.map(n => `${dir}/${pre}_${String(n).padStart(2, "0")}.jpg`);
@@ -16,47 +21,46 @@ const seq = (dir, pre, ns) =>
 const CONFIG = {
   formEndpoint: "https://formspree.io/f/moedgjad",
 
-cats: [
+  cats: [
 
-  // MÚSICA
-  {
-    id: "musica",
-    title: "Música",
-    desc: "",
-    cover: "Music/Music_24.jpg",
-    files: seq("Music", "Music", Array.from({ length: 40 }, (_, i) => i + 1))
-  },
+    // MÚSICA
+    {
+      id: "musica",
+      title: "Música",
+      desc: "",
+      cover: "Music/Music_24.jpg",
+      files: seq("Music", "Music", nums(MAX_FOTOS))
+    },
 
-  // EVENTOS
-  {
-    id: "eventos",
-    title: "Eventos",
-    desc: "",
-    cover: "Eventos/Evento_03.jpg",
-	files: seq("Eventos", "Evento", Array.from({ length: 3 }, (_, i) => i + 1))
-   
-  },
+    // EVENTOS
+    {
+      id: "eventos",
+      title: "Eventos",
+      desc: "",
+      cover: "Eventos/Evento_03.jpg",
+      files: seq("Eventos", "Evento", nums(MAX_FOTOS))
+    },
 
-	// RETRATOS
-	{
-	  id: "retratos",
-	  title: "Retratos",
-	  desc: "",
-	  cover: "Retratos/Retrato_01.jpg",
-	  files: seq("Retratos", "Retrato", Array.from({ length: 17 }, (_, i) => i + 1))
-	},
+    // RETRATOS
+    {
+      id: "retratos",
+      title: "Retratos",
+      desc: "",
+      cover: "Retratos/Retrato_01.jpg",
+      files: seq("Retratos", "Retrato", nums(MAX_FOTOS))
+    },
 
-  // CASAMENTOS
-  {
-    id: "casamentos",
-    title: "Casamentos",
-    desc: "",
-    cover: "Casamentos/Casamento_02.jpg",
-    files: seq("Casamentos", "Casamento", Array.from({ length: 20 }, (_, i) => i + 1))
-  }
+    // CASAMENTOS
+    {
+      id: "casamentos",
+      title: "Casamentos",
+      desc: "",
+      cover: "Casamentos/Casamento_02.jpg",
+      files: seq("Casamentos", "Casamento", nums(MAX_FOTOS))
+    }
 
-]
-}
+  ]
+};
 
 /* ===== PREPARAR CATEGORIAS E FOTOGRAFIAS ===== */
 
@@ -66,7 +70,7 @@ CONFIG.cats.forEach(c => {
     alt: `${c.title}: fotografia ${i + 1}`
   }));
 
-c.cover = ASSETS + c.cover;
+  c.cover = ASSETS + c.cover;
 });
 
 const $ = (s, c = document) => c.querySelector(s);
@@ -173,6 +177,10 @@ CONFIG.cats.forEach(c => {
     </span>
   `;
 
+  /* Se a capa não existir, fica só o fundo colorido do cartão */
+  const coverImg = $("img", b);
+  coverImg.addEventListener("error", () => coverImg.remove());
+
   b.onclick = () => openCat(c.id, true);
 
   catsEl.append(b);
@@ -192,10 +200,42 @@ CONFIG.cats.forEach(c => {
   tabs.append(t);
 });
 
+/* Esconder uma fotografia que não existe (ficheiro em falta ou com outro nome) */
+
+function dropPhoto(cat, p) {
+  const i = cat.photos.indexOf(p);
+  if (i === -1) return;
+
+  cat.photos.splice(i, 1);
+  if (p.btn) p.btn.remove();
+
+  /* Aviso na consola (só tu vês, os visitantes não) para saberes que ficheiros faltam */
+  cat.missing = cat.missing || [];
+  cat.missing.push(p.src);
+
+  clearTimeout(cat.timer);
+  cat.timer = setTimeout(() => {
+    const n = cat.missing.length;
+    const ex = cat.missing.slice(0, 5).join(", ");
+
+    console.info(
+      `[${cat.title}] ${n} foto(s) não encontrada(s). Primeiras: ${ex}${n > 5 ? ", ..." : ""}`
+    );
+
+    cat.missing = [];
+  }, 1500);
+
+  if (cur === cat && !cat.photos.length) {
+    $("#gdesc").textContent = "Ainda não há fotografias nesta categoria.";
+  }
+}
+
 /* Abrir categoria */
 
 function openCat(id, scroll) {
   cur = CONFIG.cats.find(c => c.id === id);
+
+  const cat = cur;
 
   gal.hidden = false;
 
@@ -203,9 +243,11 @@ function openCat(id, scroll) {
     t.setAttribute("aria-selected", t.dataset.id === id);
   });
 
-  $("#gdesc").textContent = cur.desc;
+  $("#gdesc").textContent = cat.photos.length
+    ? cat.desc
+    : "Ainda não há fotografias nesta categoria.";
 
-  items = cur.photos;
+  items = cat.photos;
   mas.innerHTML = "";
 
   /* Criar imagens da galeria */
@@ -213,7 +255,7 @@ function openCat(id, scroll) {
   items.forEach((p, i) => {
     const b = document.createElement("button");
 
-    b.style.animationDelay = i * 70 + "ms";
+    b.style.animationDelay = Math.min(i, 15) * 70 + "ms";
     b.setAttribute("aria-label", "Abrir foto " + (i + 1));
 
     b.innerHTML = `
@@ -225,7 +267,12 @@ function openCat(id, scroll) {
       >
     `;
 
-    b.onclick = () => show(i);
+    /* Se a imagem não existir, esconde-a da galeria */
+    $("img", b).addEventListener("error", () => dropPhoto(cat, p));
+
+    p.btn = b;
+
+    b.onclick = () => show(items.indexOf(p));
 
     mas.append(b);
   });
@@ -241,13 +288,25 @@ const lb = $("#lb");
 const lbi = $("#lbimg");
 
 let last = null;
+let shown = null;
+
+/* Posição da fotografia que está aberta (muda se alguma for escondida) */
+
+const pos = () => Math.max(items.indexOf(shown), 0);
 
 /* Mostrar fotografia */
 
 function show(i) {
+  if (!items.length) {
+    close();
+    return;
+  }
+
   idx = (i + items.length) % items.length;
 
   const p = items[idx];
+
+  shown = p;
 
   lbi.src = p.src;
   lbi.alt = p.alt;
@@ -264,6 +323,22 @@ function show(i) {
   }
 }
 
+/* Se a foto aberta não existir, salta para a seguinte */
+
+lbi.addEventListener("error", () => {
+  if (!shown || !lb.classList.contains("open")) return;
+
+  const i = items.indexOf(shown);
+
+  if (i === -1) {
+    show(idx);
+    return;
+  }
+
+  dropPhoto(cur, shown);
+  show(i);
+});
+
 /* Fechar lightbox */
 
 function close() {
@@ -277,9 +352,9 @@ function close() {
 
 $(".x", lb).onclick = close;
 
-$(".p", lb).onclick = () => show(idx - 1);
+$(".p", lb).onclick = () => show(pos() - 1);
 
-$(".n", lb).onclick = () => show(idx + 1);
+$(".n", lb).onclick = () => show(pos() + 1);
 
 /* Fechar ao clicar fora da fotografia */
 
@@ -294,9 +369,9 @@ addEventListener("keydown", e => {
 
   if (e.key === "Escape") close();
 
-  if (e.key === "ArrowLeft") show(idx - 1);
+  if (e.key === "ArrowLeft") show(pos() - 1);
 
-  if (e.key === "ArrowRight") show(idx + 1);
+  if (e.key === "ArrowRight") show(pos() + 1);
 });
 
 /* Swipe no telemóvel */
@@ -315,7 +390,7 @@ lb.addEventListener("touchend", e => {
   const d = e.changedTouches[0].clientX - sx;
 
   if (Math.abs(d) > 50) {
-    show(idx + (d < 0 ? 1 : -1));
+    show(pos() + (d < 0 ? 1 : -1));
   }
 });
 
