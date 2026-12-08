@@ -39,10 +39,12 @@
   --nav-text: #ffffff;
   --nav-text-hover: #ffffff;
   --nav-underline: var(--accent);   /* sublinhado do link ativo */
-  --nav-border: #000000;            /* linha por baixo ao fazer scroll */
+  --nav-border: rgba(255, 255, 255, 0.15); /* linha por baixo ao fazer scroll */
 
   --nav-mobile-bg: var(--primary);  /* menu aberto no telemóvel */
   --nav-mobile-text: #ffffff;
+  --nav-mobile-btn-bg: #ffffff;           /* botão "Contacto" no menu do telemóvel */
+  --nav-mobile-btn-text: var(--primary);
 
 
   /* =====================================
@@ -54,6 +56,12 @@
   --inicio-text: #ffffff;
   --inicio-title: #ffffff;
   --inicio-paragraph: #e0e6ff;
+
+  /* botão "Vamos conversar?" (o azul normal desaparecia no fundo azul) */
+  --inicio-btn-bg: #ffffff;
+  --inicio-btn-text: var(--primary);
+  --inicio-btn-hover-bg: transparent;
+  --inicio-btn-hover-text: #ffffff;
 
 
   /* =====================================
@@ -119,7 +127,7 @@
   --form-text: var(--ink);
   --form-label: var(--ink);
   --form-hint: var(--mute);                 /* "(opcional)" */
-  --form-placeholder: #888888;
+  --form-placeholder: #767676;              /* mínimo para contraste legível */
   --form-border: #d6d1c7;
   --form-focus: var(--primary);             /* contorno ao escrever num campo */
   --form-focus-ring: color-mix(in srgb, var(--primary) 20%, transparent);
@@ -189,13 +197,6 @@
 
   --focus-on-dark: var(--accent);           /* sobre fundos azuis / pretos */
   --focus-on-light: var(--primary);         /* sobre fundos claros (Portfólio, Contacto) */
-
-
-  /* =====================================
-     COMPATIBILIDADE (usado no HTML, podes ignorar)
-  ===================================== */
-
-  --blue: var(--primary);
 
 
   /* =====================================
@@ -307,7 +308,7 @@ h2 {
   text-decoration: none;
   border: 2px solid transparent;
   cursor: pointer;
-  transition: transform 0.25s, background 0.25s, color 0.25s;
+  transition: transform 0.25s, background 0.25s, color 0.25s, border-color 0.25s;
 }
 
 .btn.primary {
@@ -321,6 +322,13 @@ h2 {
   color: var(--btn-primary-hover-text);
   border-color: var(--btn-primary-hover-border);
   transform: translateY(-3px);
+}
+
+.btn:disabled,
+.btn:disabled:hover {
+  opacity: 0.6;
+  cursor: wait;
+  transform: none;
 }
 
 .btn.ghost {
@@ -402,7 +410,7 @@ nav {
   align-items: center;
 }
 
-.links a {
+.links a:not(.btn) {
   color: var(--nav-text);
   text-decoration: none;
   font-weight: 500;
@@ -410,9 +418,13 @@ nav {
   padding: 0.3rem 0;
 }
 
-.links a:hover,
+.links a:not(.btn):hover,
 .links a.on {
   color: var(--nav-text-hover);
+}
+
+.links .btn {
+  padding: 0.55rem 1.3rem;
 }
 
 .links a:not(.btn)::after {
@@ -490,10 +502,21 @@ nav {
     transform: none;
   }
 
-  .links a {
+  .links:not(.open) {
+    visibility: hidden;   /* fora do ecrã: não deixar o Tab passar pelos links */
+    transition: transform 0.45s cubic-bezier(0.7, 0, 0.2, 1), visibility 0s 0.45s;
+  }
+
+  .links a:not(.btn) {
     color: var(--nav-mobile-text);
     font-size: 1.6rem;
     font-weight: 600;
+  }
+
+  .links .btn.primary {
+    background: var(--nav-mobile-btn-bg);
+    color: var(--nav-mobile-btn-text);
+    border-color: var(--nav-mobile-btn-bg);
   }
 }
 
@@ -505,12 +528,28 @@ nav {
   color: var(--inicio-text);
 }
 
+#inicio h1,
 #inicio h2 {
   color: var(--inicio-title);
 }
 
+.hero h1 {
+  font-size: clamp(2rem, 4.6vw, 3.6rem);   /* mesmo tamanho que tinha como h2 */
+}
+
 #inicio p {
   color: var(--inicio-paragraph);
+}
+
+#inicio .btn.primary {
+  background: var(--inicio-btn-bg);
+  color: var(--inicio-btn-text);
+  border-color: var(--inicio-btn-bg);
+}
+
+#inicio .btn.primary:hover {
+  background: var(--inicio-btn-hover-bg);
+  color: var(--inicio-btn-hover-text);
 }
 
 .hero {
@@ -843,11 +882,13 @@ section {
 .lb .p {
   left: 1rem;
   top: 50%;
+  transform: translateY(-50%);
 }
 
 .lb .n {
   right: 1rem;
   top: 50%;
+  transform: translateY(-50%);
 }
 
 .lb .cap {
@@ -1116,14 +1157,14 @@ footer h2 span {
   text-transform: uppercase;
 }
 
-.fcols a {
+.fcols a:not(.btn) {
   display: block;
   text-decoration: none;
   padding: 0.15rem 0;
   color: var(--footer-links);
 }
 
-.fcols a:hover {
+.fcols a:not(.btn):hover {
   color: var(--footer-links-hover);
 }
 

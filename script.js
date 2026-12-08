@@ -7,11 +7,11 @@
 
 const ASSETS = "Assets/";
 
-/* Nº máximo de fotografias a procurar em cada categoria.
-   Podes pôr um número MAIOR do que as fotos que tens: as que não
-   existirem são escondidas automaticamente.
+/* Nº de fotografias de cada categoria: em "files" abaixo, nums(N).
+   Quando acrescentares fotos, aumenta o N dessa categoria.
+   Se puseres um número maior do que as fotos que tens, as que faltam
+   são escondidas, mas o navegador regista um erro 404 por cada uma.
    Os ficheiros têm de se chamar Music_01.jpg, Music_02.jpg, ... (dois dígitos, .jpg). */
-const MAX_FOTOS = 60;
 
 const nums = n => Array.from({ length: n }, (_, i) => i + 1);
 
@@ -29,7 +29,7 @@ const CONFIG = {
       title: "Música",
       desc: "",
       cover: "Music/Music_24.jpg",
-      files: seq("Music", "Music", nums(MAX_FOTOS))
+      files: seq("Music", "Music", nums(40))
     },
 
     // EVENTOS
@@ -38,7 +38,7 @@ const CONFIG = {
       title: "Eventos",
       desc: "",
       cover: "Eventos/Evento_03.jpg",
-      files: seq("Eventos", "Evento", nums(MAX_FOTOS))
+      files: seq("Eventos", "Evento", nums(3))
     },
 
     // RETRATOS
@@ -47,7 +47,7 @@ const CONFIG = {
       title: "Retratos",
       desc: "",
       cover: "Retratos/Retrato_01.jpg",
-      files: seq("Retratos", "Retrato", nums(MAX_FOTOS))
+      files: seq("Retratos", "Retrato", nums(17))
     },
 
     // CASAMENTOS
@@ -56,7 +56,7 @@ const CONFIG = {
       title: "Casamentos",
       desc: "",
       cover: "Casamentos/Casamento_02.jpg",
-      files: seq("Casamentos", "Casamento", nums(MAX_FOTOS))
+      files: seq("Casamentos", "Casamento", nums(20))
     }
 
   ]
@@ -87,17 +87,24 @@ addEventListener(
   { passive: true }
 );
 
-bg.onclick = () => {
-  const o = mn.classList.toggle("open");
+function setMenu(o) {
+  mn.classList.toggle("open", o);
 
   bg.setAttribute("aria-expanded", o);
   bg.setAttribute("aria-label", o ? "Fechar menu" : "Abrir menu");
-};
+}
+
+bg.onclick = () => setMenu(!mn.classList.contains("open"));
 
 mn.addEventListener("click", e => {
-  if (e.target.closest("a")) {
-    mn.classList.remove("open");
-    bg.setAttribute("aria-expanded", "false");
+  if (e.target.closest("a")) setMenu(false);
+});
+
+/* Fechar o menu do telemóvel com Escape */
+addEventListener("keydown", e => {
+  if (e.key === "Escape" && mn.classList.contains("open")) {
+    setMenu(false);
+    bg.focus();
   }
 });
 
@@ -137,7 +144,10 @@ const sIo = new IntersectionObserver(
   { rootMargin: "-45% 0px -50%" }
 );
 
-["inicio", "sobre", "portfolio", "videos"].forEach(id => {
+/* "sobre" fica dentro de "inicio", por isso não é observado à parte
+   (os dois competiam pelo sublinhado). "contacto" é observado para
+   o sublinhado sair de "Vídeos" quando se chega ao formulário. */
+["inicio", "portfolio", "videos", "contacto"].forEach(id => {
   sIo.observe($("#" + id));
 });
 
@@ -446,12 +456,18 @@ form.onsubmit = async e => {
 
   const ok = $("#ok");
   const m = $("#okmsg");
+  const h = $("h3", ok);
+  const btn = $("button[type=submit]", form);
 
   let sent = false;
 
   /* Envio para serviço de email, se configurado */
 
   if (CONFIG.formEndpoint) {
+    /* Evitar enviar o mesmo pedido duas vezes */
+    btn.disabled = true;
+    btn.textContent = "A enviar…";
+
     try {
       const r = await fetch(CONFIG.formEndpoint, {
         method: "POST",
@@ -464,6 +480,11 @@ form.onsubmit = async e => {
 
       sent = r.ok;
     } catch (_) {}
+
+    btn.disabled = false;
+    btn.textContent = "Enviar pedido";
+
+    h.textContent = sent ? "Obrigada!" : "Ups, algo correu mal.";
 
     m.textContent = sent
       ? "O teu pedido foi enviado. A Lara responde-te em breve."
