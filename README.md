@@ -33,9 +33,10 @@ _originais/       Cópia das fotos em resolução original (NÃO publicar; está
 | id | Conteúdo | Notas |
 |---|---|---|
 | `header` | Logo, links, botão "Contacto" | Sticky. No telemóvel (≤820px) vira menu hambúrguer |
-| `#inicio` | Retrato + apresentação ("Olá! Sou a Lara.", é o único `<h1>`) | `#sobre` está **dentro** de `#inicio` (é um `div`, não uma secção) |
+| `#inicio` | Retrato (cantos retos) + apresentação ("Olá! Sou a Lara.", é o único `<h1>`) | |
 | `#portfolio` | Cartões das categorias + galeria (masonry) | Gerado por JS a partir de `CONFIG.cats` |
 | `#videos` | 4 `<video>` | Caminhos relativos `Assets/Videos/...` |
+| `#sobre` | "Sobre mim": texto + lista de factos | Textos entre `[ ]` são provisórios, a preencher pela Lara. Cores em `--sobre-*` |
 | `#contacto` | Formulário em 4 blocos (fieldsets) | Envia para Formspree |
 | `footer` | Chamada final, links, botão | O botão tem a classe `yellow` por razões históricas (já não é amarelo) |
 | `#lb` | Lightbox (visualizador de fotos) | Setas, Escape, swipe no telemóvel |
@@ -95,7 +96,7 @@ Os vídeos ainda são pesados (29–45 MB cada) e não foram comprimidos. `Asset
 - **Botão azul em fundo azul.** `#inicio`, o menu do telemóvel e o footer têm fundo `--primary`. Um `.btn.primary` normal desaparece lá. Há regras específicas: `#inicio .btn.primary` (variáveis `--inicio-btn-*`) e `.links .btn.primary` no media query (variáveis `--nav-mobile-btn-*`).
 - **Regras de links a apanhar botões.** `.links a` e `.fcols a` tinham mais especificidade que `.btn` e estragavam padding/display dos botões. Agora usam `a:not(.btn)`. Mantém esse padrão em regras novas para links de navegação/rodapé.
 - **Menu do telemóvel fechado** usa `visibility: hidden` (com atraso na transição) para o Tab não passar por links fora do ecrã. Fecha com Escape (`setMenu(false)` em `script.js`).
-- **Navegação ativa:** o `IntersectionObserver` observa `inicio`, `portfolio`, `videos`, `contacto`. **Não** observar `sobre` (está dentro de `inicio` e os dois competiam).
+- **Navegação ativa:** o `IntersectionObserver` observa `inicio`, `portfolio`, `videos`, `sobre`, `contacto`. Ao acrescentar uma secção, acrescenta o `id` a essa lista e põe o link no menu e no rodapé pela mesma ordem da página.
 - **`header` tem `backdrop-filter`**, o que faz dele o "containing block" de filhos `position: fixed` (o menu móvel). Funciona porque o offset coincide com a altura do header (72px); ter em conta se mexeres na altura.
 
 ## Pontos em aberto / ideias

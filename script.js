@@ -144,10 +144,9 @@ const sIo = new IntersectionObserver(
   { rootMargin: "-45% 0px -50%" }
 );
 
-/* "sobre" fica dentro de "inicio", por isso não é observado à parte
-   (os dois competiam pelo sublinhado). "contacto" é observado para
-   o sublinhado sair de "Vídeos" quando se chega ao formulário. */
-["inicio", "portfolio", "videos", "contacto"].forEach(id => {
+/* "contacto" é observado para o sublinhado sair de "Sobre mim"
+   quando se chega ao formulário. */
+["inicio", "portfolio", "videos", "sobre", "contacto"].forEach(id => {
   sIo.observe($("#" + id));
 });
 
