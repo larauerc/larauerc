@@ -219,7 +219,7 @@
   ===================================== */
 
   --r: 18px;   /* arredondamento dos cantos */
-  --r-foto: 12px;   /* cantos da foto do início (0 = retos) */
+  --r-foto: 12px;   /* cantos das fotos do início e do "Sobre mim" (0 = retos) */
 }
 
 
@@ -981,6 +981,7 @@ section {
 .sobre-photo {
   aspect-ratio: 4 / 5;
   max-width: 420px;
+  border-radius: var(--r-foto);   /* mesmos cantos que a foto do início */
   overflow: hidden;
   background: var(--sobre-photo-bg);
 }
