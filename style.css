@@ -957,6 +957,7 @@ section {
 #sobre {
   background: var(--sobre-bg);
   color: var(--sobre-text);
+  padding: clamp(2.5rem, 5vw, 4.5rem) 0;   /* menos espaço em cima e em baixo */
 }
 
 #sobre h2 {
