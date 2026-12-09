@@ -38,7 +38,7 @@ const CONFIG = {
       title: "Eventos",
       desc: "",
       cover: "Eventos/Evento_03.jpg",
-      files: seq("Eventos", "Evento", nums(3))
+      files: seq("Eventos", "Evento", nums(10))
     },
 
     // RETRATOS
@@ -47,7 +47,7 @@ const CONFIG = {
       title: "Retratos",
       desc: "",
       cover: "Retratos/Retrato_01.jpg",
-      files: seq("Retratos", "Retrato", nums(17))
+      files: seq("Retratos", "Retrato", nums(15))
     },
 
     // CASAMENTOS
@@ -56,7 +56,7 @@ const CONFIG = {
       title: "Casamentos",
       desc: "",
       cover: "Casamentos/Casamento_02.jpg",
-      files: seq("Casamentos", "Casamento", nums(20))
+      files: seq("Casamentos", "Casamento", nums(18))
     }
 
   ]

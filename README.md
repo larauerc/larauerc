@@ -51,7 +51,7 @@ _originais/       Cópia das fotos em resolução original (NÃO publicar; está
    ```js
    files: seq("Music", "Music", nums(41))
    ```
-   Contagens atuais: Música 40 · Eventos 3 · Retratos 17 · Casamentos 20.
+   Contagens atuais: Música 40 · Eventos 10 · Retratos 15 · Casamentos 18.
 3. **Reduz a foto antes** (ver "Imagens" abaixo). Nunca publiques originais de câmara.
 
 Se uma foto não existir, o JS esconde-a (`dropPhoto`), mas o navegador regista um 404 — por isso o `N` deve corresponder ao número real de ficheiros.

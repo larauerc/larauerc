@@ -27,8 +27,8 @@
   --accent:  #ffffff;   /* cor de destaque: sublinhados, botões claros, detalhes */
   --ink:     #14141A;   /* texto escuro */
   --mute:    #55566A;   /* texto secundário (cinzento) */
-  --line:    #e3ded2;   /* linhas, contornos e fundo das fotos enquanto carregam */
-  --page-bg: #FAF7F0;   /* fundo geral da página (quase nunca se vê) */
+  --line:    #dfe0e3;   /* linhas, contornos e fundo das fotos enquanto carregam */
+  --page-bg: #F5F5F6;   /* fundo geral da página (quase nunca se vê) */
 
 
   /* =====================================
@@ -126,7 +126,7 @@
      7. CONTACTO
   ===================================== */
 
-  --contacto-bg: #f0e9df;
+  --contacto-bg: #ECEDEF;                   /* cinzento prateado (antes era creme) */
   --contacto-text: var(--ink);
   --contacto-title: var(--ink);             /* títulos e "1. Sobre ti", "2. A sessão"... */
   --contacto-paragraph: var(--mute);        /* texto ao lado do formulário */
@@ -142,7 +142,7 @@
   --form-label: var(--ink);
   --form-hint: var(--mute);                 /* "(opcional)" */
   --form-placeholder: #767676;              /* mínimo para contraste legível */
-  --form-border: #d6d1c7;
+  --form-border: #d2d4d8;
   --form-focus: var(--primary);             /* contorno ao escrever num campo */
   --form-focus-ring: color-mix(in srgb, var(--primary) 20%, transparent);
   --form-check: var(--primary);             /* bolinhas e caixa de seleção */
@@ -219,6 +219,7 @@
   ===================================== */
 
   --r: 18px;   /* arredondamento dos cantos */
+  --r-foto: 12px;   /* cantos da foto do início (0 = retos) */
 }
 
 
@@ -587,7 +588,8 @@ nav {
 
 .ph {
   position: absolute;
-  inset: 0 8% 0 0;
+  inset: 0;                       /* moldura quadrada (o tamanho vem de .portrait) */
+  border-radius: var(--r-foto);   /* cantos ligeiramente arredondados, todos iguais */
   overflow: hidden;
   background: var(--photo-bg);
   display: grid;
