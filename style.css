@@ -41,7 +41,7 @@
   --nav-underline: var(--accent);   /* sublinhado do link ativo */
   --nav-border: rgba(255, 255, 255, 0.15); /* linha por baixo ao fazer scroll */
 
-  --nav-mobile-bg: var(--primary);  /* menu aberto no telemóvel */
+  --nav-mobile-bg: var(--nav-bg);  /* menu aberto no telemóvel */
   --nav-mobile-text: #ffffff;
   --nav-mobile-btn-bg: #ffffff;           /* botão "Contacto" no menu do telemóvel */
   --nav-mobile-btn-text: var(--primary);
