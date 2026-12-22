@@ -1,5 +1,14 @@
 /* Lara · Fotografia · comportamento do site */
 
+/* ===== VÍDEOS: versão leve em mobile, 4K no desktop ===== */
+if (window.matchMedia("(min-width: 821px) and (hover: hover) and (pointer: fine)").matches) {
+  document.querySelectorAll("video[data-desktop-src]").forEach(video => {
+    const mobileSrc = video.getAttribute("src");
+    video.addEventListener("error", () => { video.src = mobileSrc; }, { once: true });
+    video.src = video.dataset.desktopSrc;
+  });
+}
+
 /* ===== CONFIG: edita aqui textos, categorias e fotos ===== */
 /* ASSETS = pasta das imagens. Se os ficheiros ficarem no mesmo servidor do site, usa "Assets/". */
 
