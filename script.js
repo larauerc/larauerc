@@ -75,16 +75,29 @@ const CONFIG = {
   ]
 };
 
-/* ===== PREPARAR CATEGORIAS E FOTOGRAFIAS ===== */
-
-CONFIG.cats.forEach(c => {
-  c.photos = c.files.map((f, i) => ({
-    src: ASSETS + f,
-    alt: `${c.title}: fotografia ${i + 1}`
-  }));
-
-  c.cover = ASSETS + c.cover;
-});
+/* Carregar a lista publicada pelo painel; manter a configuração anterior como fallback. */
+async function loadPortfolio() {
+  try {
+    const response = await fetch("portfolio.json", { cache: "no-cache", signal: AbortSignal.timeout ? AbortSignal.timeout(5000) : undefined });
+    if (!response.ok) return;
+    const data = await response.json();
+    const valid = value => typeof value === "string" && /^(Music|Eventos|Retratos|Casamentos)\/[A-Za-z0-9_-]+\.(jpg|jpeg|webp)$/i.test(value);
+    if (!Array.isArray(data.cats) || data.cats.length !== CONFIG.cats.length) return;
+    const next = CONFIG.cats.map(old => {
+      const current = data.cats.find(c => c.id === old.id);
+      if (!current || !Array.isArray(current.files) || !current.files.every(valid) ||
+        (current.cover !== "" && (!valid(current.cover) || !current.files.includes(current.cover)))) throw Error("Portfólio inválido");
+      return {...old, files: current.files, cover: current.cover || ""};
+    });
+    CONFIG.cats = next;
+  } catch (_) { /* O site continua disponível se o manifesto falhar. */ }
+}
+function preparePortfolio() {
+  CONFIG.cats.forEach(c => {
+    c.photos = c.files.map((f, i) => ({ src: ASSETS + f, alt: `${c.title}: fotografia ${i + 1}` }));
+    c.cover = c.cover ? ASSETS + c.cover : "";
+  });
+}
 
 const $ = (s, c = document) => c.querySelector(s);
 
@@ -176,6 +189,7 @@ let idx = 0;
 
 /* Criar automaticamente os cartões e separadores */
 
+function renderCategories() {
 CONFIG.cats.forEach(c => {
   /* Cartão da categoria */
 
@@ -201,7 +215,8 @@ CONFIG.cats.forEach(c => {
 
   /* Se a capa não existir, fica só o fundo colorido do cartão */
   const coverImg = $("img", b);
-  coverImg.addEventListener("error", () => coverImg.remove());
+  if (!c.cover) coverImg.remove();
+  else coverImg.addEventListener("error", () => coverImg.remove());
 
   b.onclick = () => openCat(c.id, true);
 
@@ -221,6 +236,8 @@ CONFIG.cats.forEach(c => {
 
   tabs.append(t);
 });
+}
+loadPortfolio().finally(() => { preparePortfolio(); renderCategories(); });
 
 /* Esconder uma fotografia que não existe (ficheiro em falta ou com outro nome) */
 
