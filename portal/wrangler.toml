@@ -1,0 +1,17 @@
+name = "lara-fotografia-portal"
+main = "worker.mjs"
+compatibility_date = "2026-12-22"
+workers_dev = true
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = true
+
+[vars]
+PUBLIC_REPO = "larauerc/larauerc"
+PRIVATE_REPO = "larauerc/galerias-clientes"
+ADMIN_GITHUB_ID = "280082494"
+PUBLIC_BRANCH = "main"
+PRIVATE_BRANCH = "main"
+SITE_URL = "https://larauerc.com"
