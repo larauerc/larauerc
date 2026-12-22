@@ -24,8 +24,8 @@ const ASSETS = "Assets/";
 
 const nums = n => Array.from({ length: n }, (_, i) => i + 1);
 
-const seq = (dir, pre, ns) =>
-  ns.map(n => `${dir}/${pre}_${String(n).padStart(2, "0")}.jpg`);
+const seq = (dir, pre, ns, ext = "jpg") =>
+  ns.map(n => `${dir}/${pre}_${String(n).padStart(2, "0")}.${ext}`);
 
 const CONFIG = {
   formEndpoint: "https://formspree.io/f/moedgjad",
@@ -47,7 +47,11 @@ const CONFIG = {
       title: "Eventos",
       desc: "",
       cover: "Eventos/Evento_03.jpg",
-      files: seq("Eventos", "Evento", nums(10))
+      files: [
+        ...seq("Eventos", "Evento", nums(10)),
+        /* Evento_11 a 16 estão guardadas como .jpeg */
+        ...seq("Eventos", "Evento", [11, 12, 13, 14, 15, 16], "jpeg")
+      ]
     },
 
     // RETRATOS
@@ -514,4 +518,4 @@ form.onsubmit = async e => {
 
   ok.classList.add("show");
   ok.focus();
-};
+};
