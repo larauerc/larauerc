@@ -46,7 +46,7 @@ const CONFIG = {
       id: "eventos",
       title: "Eventos",
       desc: "",
-      cover: "Eventos/Evento_03.jpg",
+      cover: "Eventos/Evento_12.jpeg",
       files: [
         ...seq("Eventos", "Evento", nums(10)),
         /* Evento_11 a 16 estão guardadas como .jpeg */
@@ -518,4 +518,4 @@ form.onsubmit = async e => {
 
   ok.classList.add("show");
   ok.focus();
-};
+};
